@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR" data-pele="escuro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TÉRA · Templates</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/zwi6dkh.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/moldes.css">
+  <link rel="stylesheet" href="css/galeria.css">
+  <link rel="stylesheet" href="css/ficha.css">
+  <link rel="stylesheet" href="css/vidro.css">
+  <script src="js/pele-inicial.js"></script>
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/SplitText.min.js"></script>
+  <script src="vendor/CustomEase.min.js"></script>
+  <script src="vendor/Flip.min.js"></script>
+</head>
+<body>
+  <header class="topo">
+    <a class="topo-marca" href="./" aria-label="TÉRA, início"><img src="marca/tera-bradesco_em-linha_branco.svg" alt="TÉRA Bradesco" width="104" height="21"></a>
+    <span class="topo-linha" aria-hidden="true"></span>
+    <span class="rotulo" id="contagem" aria-live="polite"></span>
+    <button class="botao-fino" id="pele" type="button" aria-label="Trocar entre pele escura e clara">Claro</button>
+  </header>
+
+  <main>
+    <section class="abertura" aria-labelledby="titulo">
+      <p class="rotulo abertura-sobre">Da matéria à luz · base de movimento</p>
+      <h1 id="titulo" class="abertura-titulo">Templates</h1>
+      <p class="abertura-texto">Movimento pronto na identidade da TÉRA. Cada template troca texto e imagem sem perder o ritmo, e mostra como a peça fica no post, no story, na tela da casa e no painel de rua.</p>
+    </section>
+
+    <nav class="filtros" aria-label="Filtrar templates">
+      <div class="fichas-de-uso" id="usos" role="group" aria-label="Uso"></div>
+      <div class="filtros-direita">
+        <div class="segmento" id="formatos" role="group" aria-label="Formato dos azulejos"></div>
+        <label class="busca"><span class="so-leitor">Procurar template</span><input id="busca" type="search" placeholder="Procurar" autocomplete="off" spellcheck="false"></label>
+      </div>
+    </nav>
+
+    <section id="grade" class="grade" aria-label="Templates"></section>
+    <p id="vazio" class="vazio" hidden>Nenhum template com esse filtro.</p>
+    <p id="falhas" class="vazio" hidden></p>
+  </main>
+
+  <dialog id="ficha" class="ficha" aria-labelledby="ficha-nome"></dialog>
+
+  <script type="module" src="js/galeria.js"></script>
+</body>
+</html>

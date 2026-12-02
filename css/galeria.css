@@ -1,0 +1,245 @@
+/* Galeria de moldes: página, topo, filtros e grade. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--fundo); color-scheme: dark; scrollbar-gutter: stable; }
+html[data-pele="claro"] { color-scheme: light; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--fundo);
+  color: var(--tinta);
+  font-family: var(--m-texto);
+  font-size: var(--t-base);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--realce); outline-offset: 3px; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.rotulo {
+  font-family: var(--m-mono);
+  font-size: var(--t-mini);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tinta);
+}
+
+/* ---- topo ---- */
+
+/* Sem barra: a marca, a contagem e a troca de pele são a primeira linha da página e sobem com ela. O que fica
+   preso no alto ao rolar é só a placa de filtros (a barra foi recusada pela direção em 22/11/2026). */
+.topo {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: clamp(18px, 2.4vw, 30px) clamp(16px, 3vw, 44px) 0;
+}
+.topo-marca { display: block; line-height: 0; }
+.topo-marca img { height: 22px; width: auto; }
+html[data-pele="claro"] .topo-marca img { filter: invert(1); }
+.topo-linha { flex: 1; }
+
+.botao-fino {
+  padding: 6px 14px;
+  border: 1px solid var(--linha-forte);
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--m-mono);
+  font-size: var(--t-mini);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background var(--rapido), color var(--rapido), border-color var(--rapido);
+}
+a.botao-fino { color: inherit; text-decoration: none; }
+.botao-fino:hover { background: var(--realce); color: var(--sobre-realce); border-color: var(--realce); }
+
+/* ---- abertura ---- */
+
+.abertura {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: clamp(22px, 3.4vw, 52px) clamp(16px, 3vw, 44px) clamp(20px, 3vw, 40px);
+}
+.abertura-sobre { margin: 0; }
+.abertura-titulo {
+  margin: 0 0 0 -0.04em;
+  font-family: var(--m-titulo);
+  /* a voz da marca: caixa de frase, peso 500 (a mesma dos títulos das peças) */
+  font-weight: 500;
+  font-size: clamp(60px, 19vw, 300px);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  overflow: hidden;
+  padding-bottom: 0.16em;
+}
+.abertura-texto { justify-self: end; max-width: 440px; margin: 6px 0 0; font-size: var(--t-med); line-height: 1.4; color: var(--tinta); text-wrap: pretty; }
+
+/* ---- filtros ---- */
+
+/* uma placa só, solta da borda e de cantos arredondados: é a única coisa que acompanha a rolagem */
+.filtros {
+  position: sticky;
+  top: 10px;
+  z-index: 15;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  margin: 0 clamp(8px, 1.8vw, 28px);
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--fundo) 82%, transparent);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+}
+.fichas-de-uso { display: flex; flex-wrap: wrap; gap: 6px; }
+.filtros-direita { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.chapa {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 6px 13px;
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+  background: transparent;
+  font-size: var(--t-peq);
+  transition: background var(--rapido), color var(--rapido), border-color var(--rapido), transform var(--rapido);
+}
+.chapa i { font-style: normal; font-family: var(--m-mono); font-size: 11px; opacity: 0.85; }
+.chapa:hover { border-color: var(--linha-forte); }
+.chapa:active { transform: scale(0.97); }
+.chapa[aria-pressed="true"] { background: var(--realce); color: var(--sobre-realce); border-color: var(--realce); }
+
+.segmento { display: inline-flex; padding: 3px; border: 1px solid var(--linha); border-radius: 999px; }
+.segmento button {
+  padding: 4px 11px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--m-mono);
+  font-size: var(--t-mini);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: background var(--rapido), color var(--rapido);
+}
+.segmento button[aria-pressed="true"] { background: var(--realce); color: var(--sobre-realce); }
+
+.busca input {
+  width: 150px;
+  padding: 6px 13px;
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+  background: transparent;
+  font-size: var(--t-peq);
+  transition: border-color var(--rapido), width var(--normal) var(--saida);
+}
+.busca input::placeholder { color: var(--tinta-suave); }
+.busca input:focus { width: 210px; border-color: var(--linha-forte); outline: none; }
+
+/* ---- grade ---- */
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 232px), 1fr));
+  grid-auto-flow: dense;
+  gap: 26px 16px;
+  padding: 26px clamp(16px, 3vw, 44px) 96px;
+}
+.grade[data-formato="16:9"] { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+.grade[data-formato="9:16"] { grid-template-columns: repeat(auto-fill, minmax(min(100%, 196px), 1fr)); }
+
+.azulejo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.azulejo .palco {
+  width: 100%;
+  aspect-ratio: var(--razao, 0.8);
+  border-radius: var(--raio);
+  outline: 1px solid var(--linha);
+  outline-offset: -1px;
+  transition: transform var(--normal) var(--saida), outline-color var(--rapido), box-shadow var(--normal) var(--saida);
+}
+.azulejo:hover .palco, .azulejo:focus-visible .palco {
+  transform: translateY(-4px) scale(1.012);
+  outline-color: var(--linha-forte);
+  box-shadow: 0 22px 50px -24px rgba(0, 0, 0, 0.9);
+}
+.azulejo:active .palco { transform: scale(0.985); transition-duration: var(--rapido); }
+.azulejo:focus-visible { outline: none; }
+
+.azulejo-legenda { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 0 4px; }
+.azulejo-nome {
+  font-family: var(--m-titulo);
+  font-weight: 700;
+  font-size: var(--t-base);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.azulejo-uso { flex: none; font-family: var(--m-mono); font-size: var(--t-mini); letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta-suave); }
+
+@media (min-width: 900px) {
+  .azulejo.grande { grid-column: span 2; grid-row: span 2; }
+  .azulejo.grande .palco { aspect-ratio: auto; flex: 1; min-height: 0; border-radius: calc(var(--raio) * 1.3); }
+}
+
+/* espera: o palco ainda sem molde montado mostra só a matéria escura */
+.azulejo .palco:empty { background: #0c0c0c; }
+
+.vazio { padding: 40px clamp(16px, 3vw, 44px); font-size: var(--t-med); }
+
+@media (max-width: 720px) {
+  .abertura-texto { justify-self: start; }
+  .filtros { position: static; }
+  .grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 10px; }
+  .grade[data-formato="16:9"] { grid-template-columns: 1fr; }
+  /* em duas colunas estreitas o uso desce para a linha de baixo: o nome do molde não pode ser cortado por ele */
+  .azulejo-legenda { flex-direction: column; align-items: flex-start; gap: 1px; }
+  .azulejo-nome { max-width: 100%; }
+  .busca input, .busca input:focus { width: 130px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .azulejo .palco, .chapa, .botao-fino { transition: none; }
+}
+
+/* ---- carrosséis ---- */
+
+/* a palavra é mais comprida que "Moldes" e leva acento: letra menor e folga em cima para o acento não ser cortado */
+.abertura-titulo[data-abertura="carrossel"] { font-size: clamp(40px, 12.4vw, 216px); padding-top: 0.1em; }
+/* galeria de uma marca: o nome dela no título (há nome comprido), e o logo da TÉRA sai do alto */
+.abertura-titulo[data-abertura^="marca:"] { font-size: clamp(34px, 8.4vw, 150px); line-height: 0.96; padding-top: 0.1em; white-space: normal; text-wrap: balance; }
+html[data-de-marca] .topo-marca { visibility: hidden; }
+
+/* pontinhos das lâminas: aceso é cheio, os outros são só o aro (nada de cinza) */
+.azulejo-uso[hidden] { display: none; }
+.azulejo-pontos { flex: none; display: flex; align-items: center; gap: 4px; }
+.azulejo-pontos:empty { display: none; }
+.ponto {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+}
+.ponto[data-aceso] { background: currentColor; transform: scale(1.25); }

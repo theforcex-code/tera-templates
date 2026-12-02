@@ -1,0 +1,88 @@
+/* Base comum de todo palco de molde. Medidas em unidades do próprio palco (cqw/cqh/cqmin):
+   o mesmo molde serve do azulejo da galeria ao painel de rua sem mudar uma linha. */
+
+.palco {
+  position: relative;
+  overflow: hidden;
+  container-type: size;
+  isolation: isolate;
+  contain: layout paint style;
+  background: #000;
+  color: #fff;
+  font-family: var(--m-texto);
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+  user-select: none;
+}
+
+.palco *, .palco *::before, .palco *::after { box-sizing: border-box; margin: 0; }
+
+.palco img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-user-drag: none;
+}
+
+.palco .m-logo { width: auto; height: auto; object-fit: contain; }
+.palco .m-logo-vivo { display: block; overflow: visible; }
+.palco .m-logo-peca { transform-box: fill-box; transform-origin: 50% 50%; }
+
+/* Tipos da marca */
+/* a voz da marca: título em caixa baixa e peso médio, como nas famílias acento e simples (direção, 22/11/2026:
+   negrito grande em caixa alta "foge da identidade") */
+.palco .m-titulo { font-family: var(--m-titulo); font-weight: 500; letter-spacing: -0.025em; }
+.palco .m-fino { font-family: var(--m-titulo); font-weight: 300; letter-spacing: -0.01em; }
+.palco .m-mono { font-family: var(--m-mono); font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase; }
+
+/* Rótulos miúdos de canto */
+.palco .m-cantos { position: absolute; inset: 0; z-index: 50; pointer-events: none; }
+.palco .m-canto {
+  position: absolute;
+  font-family: var(--m-mono);
+  font-size: max(1.9cqw, 1.5cqh);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  mix-blend-mode: difference;
+  color: #fff;
+}
+/* O nome da casa no canto é o logo oficial (TÉRA Bradesco em linha), pintado com a cor do rótulo.
+   Trocar o arquivo aprovado: só aqui (arquivo e proporção) e no mapa LOGOS do motor. */
+.palco .m-canto-logo {
+  /* o desenho tem razão 4,974 (logo final de 24/11/2026) e termina rente à direita; a caixa leva uma folga para o "o" final não ser comido
+     pelo arredondamento em tamanhos pequenos (a máscara fica encostada à esquerda, do tamanho da altura) */
+  --logo-razao: 5.05;
+  height: max(3.3cqw, 2.6cqh);
+  aspect-ratio: var(--logo-razao);
+  background: currentColor;
+  -webkit-mask: url("../marca/tera-bradesco_em-linha_branco.svg") left center / contain no-repeat;
+  mask: url("../marca/tera-bradesco_em-linha_branco.svg") left center / contain no-repeat;
+}
+.palco .m-canto-0 { top: 3cqmin; left: 3.4cqmin; }
+.palco .m-canto-1 { top: 3cqmin; right: 3.4cqmin; }
+.palco .m-canto-2 { bottom: 3cqmin; left: 3.4cqmin; }
+.palco .m-canto-3 { bottom: 3cqmin; right: 3.4cqmin; }
+
+/* Camada que ocupa o palco inteiro */
+.palco .m-cheio { position: absolute; inset: 0; }
+
+/* Carrossel: o palco é a janela de uma lâmina; o trilho leva todas, lado a lado, e é ele que anda. */
+.palco .c-trilho { position: absolute; left: 0; top: 0; height: 100cqh; will-change: transform; }
+.palco .c-lamina { position: absolute; top: 0; width: 100cqw; height: 100cqh; overflow: hidden; }
+/* dentro de uma lâmina os cantos são dela (cada lâmina publicada leva a sua assinatura) */
+.palco .c-lamina .m-cantos { z-index: 5; }
+.palco .c-lamina .m-canto { mix-blend-mode: normal; }
+/* tira: o carrossel inteiro aberto, com um fio em cada emenda, para ver a continuidade entre as lâminas */
+.palco.c-aberto { overflow: visible; contain: layout style; border-radius: 0; }
+.palco.c-aberto .c-trilho::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(100cqw - 1px), #fff calc(100cqw - 1px) 100cqw);
+  mix-blend-mode: difference;
+}

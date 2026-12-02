@@ -1,0 +1,46 @@
+/* Identidade TÉRA: preto, branco, a luz como cor. Mesmas famílias de letra do estúdio. */
+
+:root {
+  --m-titulo: "mundial", "Century Gothic", "Avenir Next", Futura, "Segoe UI", sans-serif;
+  --m-texto: "indivisible", "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
+  --m-mono: "IBM Plex Mono", "ibm-plex-mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* pele escura (padrão) */
+  --fundo: #050505;
+  --fundo-alto: #0d0d0d;
+  --painel: #111111;
+  --tinta: #f2f2f2;
+  --tinta-suave: #c9c9c9;
+  --linha: rgba(255, 255, 255, 0.12);
+  --linha-forte: rgba(255, 255, 255, 0.32);
+  --realce: #ffffff;
+  --sobre-realce: #000000;
+  --luz: linear-gradient(100deg, #ff3d6e, #ff8a3c 22%, #ffe14a 40%, #38e0a0 58%, #2aa8ff 76%, #b45cff);
+
+  --raio: 20px;
+  --raio-peq: 10px;
+  --t-mini: 12px;
+  --t-peq: 13px;
+  --t-base: 14px;
+  --t-med: 17px;
+  --saida: cubic-bezier(0.16, 1, 0.3, 1);
+  --rapido: 160ms;
+  --normal: 360ms;
+}
+
+:root[data-pele="claro"] {
+  --fundo: #f4f2ee;
+  --fundo-alto: #fbfaf7;
+  --painel: #ffffff;
+  --tinta: #0a0a0a;
+  --tinta-suave: #2e2e2e;
+  --linha: rgba(0, 0, 0, 0.14);
+  --linha-forte: rgba(0, 0, 0, 0.4);
+  --realce: #000000;
+  --sobre-realce: #ffffff;
+}
+
+/* Regra da casa (direção, 22/11/2026): nada redondo DENTRO das peças (a sala é um cubo, nenhuma imagem tem círculo).
+   A galeria em volta é outra coisa: os cards, as teclas e as molduras seguem de canto arredondado, como ele pediu
+   desde o começo ("nossos cards tinham os cantos arredondados"). Por isso a regra vale só para o que está no palco. */
+.palco *, .palco *::before, .palco *::after { border-radius: 0 !important; }

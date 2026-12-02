@@ -1,0 +1,119 @@
+/* A roupa Vidro da galeria: a mesma pele translúcida do estúdio (tera-conteudo/ui/css/peles/vidro.css), para a
+   galeria morar dentro dele sem trocar de mundo. O chão é o preto da marca com duas luzes creme; a barra de filtros,
+   o alto da ficha e o painel de ajustes viram placas de vidro que flutuam sobre os moldes. Sem cor: osso e creme.
+   Vale com <html data-vidro>; a tinta (escuro ou claro) continua em data-pele. Cantos arredondados nas placas e nos cards, como
+   no resto da galeria; canto vivo só dentro das peças (css/tokens.css).
+   Segunda parte: o modo embutido (<html data-embutida>), sem a barra do alto. */
+
+/* ---------- 1. tokens ---------- */
+
+:root[data-vidro] {
+  --fundo: #0a0908;
+  --fundo-alto: #1a1917;
+  --tinta: #f7f7f5;
+  --tinta-suave: #e0dacd;                  /* creme recuado, nunca cinza */
+  --linha: rgba(255, 255, 255, 0.12);
+  --linha-forte: rgba(255, 255, 255, 0.3);
+  --realce: #f7f7f5;                       /* a chapa osso do escolhido */
+  --sobre-realce: #0a0908;
+
+  --vidro-luz: 233 227 213;
+  --vidro-fume: rgba(10, 9, 8, 0.58);      /* segura a luz do chão sob o texto */
+  --vidro-placa: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.035)), linear-gradient(var(--vidro-fume), var(--vidro-fume));
+  --vidro-anel: inset 0 0 0 1px rgba(255, 255, 255, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  --vidro-sombra: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --vidro-tecla: rgba(255, 255, 255, 0.08);
+  --vidro-tecla-hover: rgba(255, 255, 255, 0.16);
+  --vidro-tecla-fio: rgba(255, 255, 255, 0.2);
+  --vidro-desfoque: blur(30px) saturate(160%);
+  --vidro-luzes:
+    radial-gradient(86vw 120vh at 0% -10%, rgb(var(--vidro-luz) / 0.58), rgb(var(--vidro-luz) / 0.3) 22%, rgb(var(--vidro-luz) / 0.12) 44%, rgb(var(--vidro-luz) / 0.03) 66%, transparent 86%),
+    radial-gradient(80vw 112vh at 102% 110%, rgb(var(--vidro-luz) / 0.26), rgb(var(--vidro-luz) / 0.13) 22%, rgb(var(--vidro-luz) / 0.05) 44%, rgb(var(--vidro-luz) / 0.012) 66%, transparent 86%);
+  --painel: var(--vidro-placa);
+  --vidro-vao: 10px;                       /* o vão entre a placa e a borda da página */
+}
+
+:root[data-vidro][data-pele="claro"] {
+  --fundo: #ddd5c4;                        /* o creme da marca, um tom abaixo: o vidro branco precisa de onde sair */
+  --fundo-alto: #f6f3ec;
+  --tinta: #0a0908;
+  --tinta-suave: #3a3731;
+  --linha: rgba(10, 9, 8, 0.14);
+  --linha-forte: rgba(10, 9, 8, 0.42);
+  --realce: #0a0908;
+  --sobre-realce: #f7f7f5;
+
+  --vidro-luz: 255 253 248;
+  --vidro-fume: rgba(246, 243, 236, 0.3);
+  --vidro-placa: linear-gradient(180deg, rgba(255, 255, 255, 0.66), rgba(255, 255, 255, 0.4)), linear-gradient(var(--vidro-fume), var(--vidro-fume));
+  --vidro-anel: inset 0 0 0 1px rgba(255, 255, 255, 0.85), inset 0 1px 0 #ffffff, 0 0 0 1px rgba(96, 84, 60, 0.07);
+  --vidro-sombra: 0 14px 38px rgba(96, 84, 60, 0.16);
+  --vidro-tecla: rgba(255, 255, 255, 0.5);
+  --vidro-tecla-hover: rgba(255, 255, 255, 0.8);
+  --vidro-tecla-fio: rgba(10, 9, 8, 0.2);
+  --vidro-luzes:
+    radial-gradient(86vw 120vh at 0% -10%, rgb(var(--vidro-luz) / 0.9), rgb(var(--vidro-luz) / 0.5) 24%, rgb(var(--vidro-luz) / 0.22) 46%, rgb(var(--vidro-luz) / 0.06) 70%, transparent 90%),
+    radial-gradient(80vw 112vh at 102% 110%, rgb(var(--vidro-luz) / 0.8), rgb(var(--vidro-luz) / 0.42) 24%, rgb(var(--vidro-luz) / 0.18) 46%, rgb(var(--vidro-luz) / 0.05) 70%, transparent 90%);
+}
+
+/* ---------- 2. o chão ---------- */
+
+/* gradientes parados, presos à janela: nenhum desfoque em tela cheia */
+:root[data-vidro] body, :root[data-vidro] .ficha {
+  background-color: var(--fundo);
+  background-image: var(--vidro-luzes);
+  background-attachment: fixed;
+}
+:root[data-vidro] ::selection { background: rgb(var(--vidro-luz) / 0.32); }
+
+/* ---------- 3. as placas ---------- */
+
+:root[data-vidro] .filtros,
+:root[data-vidro] .painel,
+:root[data-vidro] .transporte {
+  background: var(--vidro-placa);
+  -webkit-backdrop-filter: var(--vidro-desfoque);
+  backdrop-filter: var(--vidro-desfoque);
+  border: 0;
+  box-shadow: var(--vidro-anel);
+}
+/* a barra de filtros flutua: recua da borda e leva sombra, porque passa por cima dos moldes */
+:root[data-vidro] .filtros {
+  top: var(--vidro-vao);
+  margin: 0 var(--vidro-vao);
+  box-shadow: var(--vidro-anel), var(--vidro-sombra);
+}
+/* o player é mais fundo que a galeria: quem tem de brilhar é a peça, não o chão */
+:root[data-vidro] .ficha { background-image: linear-gradient(rgb(10 9 8 / 0.76), rgb(10 9 8 / 0.76)), var(--vidro-luzes); }
+:root[data-vidro][data-pele="claro"] .ficha { background-image: linear-gradient(rgb(221 213 196 / 0.45), rgb(221 213 196 / 0.45)), var(--vidro-luzes); }
+
+/* ---------- 4. teclas e campos ---------- */
+
+:root[data-vidro] :is(.chapa, .botao-fino, .botao-redondo, .segmento, .busca input) {
+  background: var(--vidro-tecla);
+  border-color: var(--vidro-tecla-fio);
+}
+:root[data-vidro] :is(.chapa, .botao-fino, .botao-redondo):hover { background: var(--vidro-tecla-hover); color: var(--tinta); border-color: var(--linha-forte); }
+:root[data-vidro] .segmento button { background: transparent; }
+/* o escolhido: a única chapa cheia */
+:root[data-vidro] :is(.chapa[aria-pressed="true"], .segmento button[aria-pressed="true"]) {
+  background: var(--realce);
+  color: var(--sobre-realce);
+  border-color: var(--realce);
+}
+:root[data-vidro] .busca input:focus { background: var(--vidro-tecla-hover); }
+
+/* ---------- 5. os moldes ---------- */
+
+:root[data-vidro] .azulejo .palco { outline-color: rgba(255, 255, 255, 0.15); box-shadow: 0 18px 44px -26px rgba(0, 0, 0, 0.9); }
+:root[data-vidro] .azulejo:hover .palco, :root[data-vidro] .azulejo:focus-visible .palco { outline-color: var(--linha-forte); box-shadow: 0 30px 60px -26px rgba(0, 0, 0, 0.95); }
+:root[data-vidro][data-pele="claro"] .azulejo .palco { outline-color: rgba(10, 9, 8, 0.14); box-shadow: 0 18px 40px -24px rgba(96, 84, 60, 0.55); }
+
+/* ---------- 6. embutida no estúdio ---------- */
+
+/* sem a barra do alto: a marca, a pele e a navegação já estão no menu lateral do estúdio */
+:root[data-embutida] .topo { display: none; }
+
+@media (max-width: 720px) {
+  :root[data-vidro] .filtros { margin: 0 6px; }
+}
